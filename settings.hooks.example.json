@@ -147,6 +147,17 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"<CLAUDE_HOME>/scripts/featuremap-link.py\"",
+            "timeout": 10,
+            "async": true
+          }
+        ]
       }
     ],
     "PostToolUseFailure": [

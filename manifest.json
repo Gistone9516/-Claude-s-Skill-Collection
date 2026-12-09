@@ -381,6 +381,12 @@
       "role": "Loads the matching skill at the moment it is needed (CLAUDE.md section 1): PreToolUse denies the first git commit, agent launch, code edit or document-file action of a segment until work-rules-shell, agent-ops, work-rules-diagnosis or work-rules-docs has been read, and only once per segment so a broken ledger cannot stall work. PostToolUse on Skill and Read records loads; SessionStart compact and clear empties the ledger. Subagent calls (agent_id present) are never gated. Added 2026-10-12 after measuring 79 sessions: the needed skill had been read in time for 19% of agent launches, 40% of code edits and 43% of commits. Tested on both branches, 21 cases, median 133 ms per call."
     },
     {
+      "path": "scripts/featuremap-link.py",
+      "ko": "기록하는 훅. 파일을 고친 세션을 가장 가까운 features.json의 해당 기능에 잇는다",
+      "required": false,
+      "role": "PostToolUse (Write|Edit|MultiEdit|NotebookEdit, async) for the project feature map (MyNAS docs/기능맵): finds the nearest ancestor features.json, maps the edited file to the most specific feature by its files/docs entries (more than 3 equal ties fall back to their common parent), and upserts {id, first, last, edits} into that feature's sessions under a lock file. Past sessions are not backfilled (user choice 2026-12-09). Silent and exit 0 on any failure so it never blocks an edit. Added 2026-12-09; tested on a copy of MyNAS features.json (specific folder, shared spec doc, unmapped file, features.json itself)."
+    },
+    {
       "path": "scripts/validate_doc.py",
       "ko": "한국어 분량 실측",
       "required": false,

@@ -21,6 +21,7 @@ scripts/
   verify-artifacts.py  병렬 작업 결과를 파일과 확인 명령으로 판정
   brief-nudge.sh       연결을 뺀 훅. 처음 건드리는 파일에 브리핑을 제안하던 것(2026-11-21 해제)
   skill-gate.sh        불러오는 훅. 커밋, 에이전트 실행, 코드 수정, 문서 파일 작업 앞에서 해당 스킬을 아직 안 읽었으면 한 번 막음
+  featuremap-link.py   기록하는 훅. 파일을 고친 세션을 가장 가까운 features.json의 해당 기능에 잇는다
   validate_doc.py      한국어 분량 실측
 workflows/         저장 워크플로우. fanout-verified.js는 병렬 작업의 상한, 소유 겹침, 보고 형식을 코드로 검사
 mods/work-panel/   작업 현황판 mod. 모든 세션이 상태를 올리고 CLI의 /panel이 그린다 (그 폴더의 README)

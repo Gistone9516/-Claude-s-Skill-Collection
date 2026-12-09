@@ -23,6 +23,7 @@
     verify-artifacts.py      병렬 작업 결과를 파일과 확인 명령으로 판정
     brief-nudge.sh           연결을 뺀 훅. 처음 건드리는 파일에 브리핑을 제안하던 것(2026-11-21 해제)
     skill-gate.sh            불러오는 훅. 커밋, 에이전트 실행, 코드 수정, 문서 파일 작업 앞에서 해당 스킬을 아직 안 읽었으면 한 번 막음
+    featuremap-link.py       기록하는 훅. 파일을 고친 세션을 가장 가까운 features.json의 해당 기능에 잇는다
     validate_doc.py          한국어 분량 실측
   skills/                    스킬 25개(직접 만든 17개, 외부 8개). 쉬는 스킬은 `_parked/`
   projects/<경로키>/memory/  폴더별 프로젝트 메모리
@@ -135,11 +136,11 @@ SH-10(대소문자가 같은 변수를 덮어쓰는 것)은 이 표에 없습니
 | 스킬 | 언제 | 규칙 수 |
 |---|---|---|
 | `verify-fanout` | 남이 쓴 모듈 수정, 있다 없다 단정, 스펙 확정, 이식 코드 감사 | 24 |
-| `work-rules-diagnosis` | 원인 진단, 디버깅, 기능 제거, 코드 구현 및 리팩토링 착수 | 18 |
-| `work-rules-shell` | 셸, git, 터미널, WSL 명령, 커밋, 폴더 이동 | 35 |
-| `work-rules-automation` | Workflow, 백그라운드 자동화, 장시간 멀티스텝 | 26 |
+| `work-rules-diagnosis` | 원인 진단, 디버깅, 기능 제거, 코드 구현 및 리팩토링 착수 | 19 |
+| `work-rules-shell` | 셸, git, 터미널, WSL 명령, 커밋, 폴더 이동 | 36 |
+| `work-rules-automation` | Workflow, 백그라운드 자동화, 장시간 멀티스텝 | 23 |
 | `work-rules-writing` | 자소서, 보고서, 슬라이드, 주석 등 사람이 읽는 산출물과 디자인 | 17 |
-| `work-rules-collab` | 막연하거나 큰 변경 요청, 전문 내용 설명, 프롬프트 다듬기 | 9 |
+| `work-rules-collab` | 막연하거나 큰 변경 요청, 전문 내용 설명, 프롬프트 다듬기 | 5 |
 | `readme-writing` | README 작성과 정리. 포트폴리오 저장소, 작업용 저장소, 하위 폴더 인덱스 | 9 |
 | `work-rules-docs` | hwpx, pptx, docx, xlsx 편집과 텍스트 추출 | 18 |
 | `work-rules-kit` | 재사용 킷, 프레임워크 공용 코드 | 4 |
