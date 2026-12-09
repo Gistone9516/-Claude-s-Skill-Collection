@@ -111,7 +111,7 @@ A census taken before the change (G-10) cannot see a neighbour that breaks only 
 5. Stop when nothing measured breaks. At depth 3 (A→B→C→D) park the branch, finish the rest and ask the parked branches together at the end (`agent-ops` AO-23); a chain that long usually means A is wrong.
 6. Report the chain one node per line (measurement, 정상/깨짐/미측정, judgement, action), with the 미측정 and parked counts on top.
 
-UI measurement is a trial until the project has a measuring tool.
+UI measurement is a trial until the project has a measuring tool. Its scope is the screens the change touched plus their step-1 neighbours (e.g. `measure.mjs --screens`), never a full sweep unless the user asks: a sweep measures screens A cannot reach, and on MyNAS 469 combinations outran a 10-minute run (user directive 2026-12-09).
 
 ## 6. How this file changes
 
