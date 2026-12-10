@@ -65,7 +65,7 @@ Generates: `work-rules-diagnosis` DG-1, `verify-fanout` VF-12, and this file.
 
 "N/N complete" is the model's belief about its own run. Measured 2026-06-24: a workflow reported completion with artifacts scattered outside the intended paths.
 
-Generates: `work-rules-automation` AU-8; agents generate, deterministic execution proves.
+Generates: `work-rules-automation` AU-8; `buildflow` ③ acceptance tests first and ④ rule-trace gate (2026-12-10); agents generate, deterministic execution proves.
 
 ### AI-9 Subagents write relative to cwd even when handed an absolute path
 

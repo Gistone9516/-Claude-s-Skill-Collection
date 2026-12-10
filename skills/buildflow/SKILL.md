@@ -9,7 +9,7 @@ Rules: BF-1..BF-7 (7), tagged on the load-bearing points only; the stage and cyc
 Execution mechanics and delegation policy are canonical in `agent-ops`; change discipline in `work-rules-diagnosis`. "opus" / "Operator Opus" is a role name for the session's model (CLAUDE.md G-03).
 
 ## Definition & principles
-**Operator Opus** owns planning, design, spec, integration, judgment and gates, and does the review and the fixes itself. **Sonnet agents** investigate (scout, read, gather) and implement assigned partitions; they do not review (user directive 2026-11-27). Four principles:
+**Operator Opus** owns planning, design, spec, integration, judgment and gates, and does the review and the fixes itself. **Sonnet agents** investigate (scout, read, gather) and implement mechanical partitions only (routes, shape conversion, test fill-in); they do not review (user directive 2026-11-27). UI, interaction and cross-module boundary code is implemented by opus, because sonnet's implementation there fell short of opus (user directive 2026-12-10). Four principles:
 1. **BF-1 Correct beats predict** — do not interrogate to perfection. Show cheap concretes (a spec, a slice) fast and correct from the reaction.
 2. **BF-2 Three alignment checks** — user intent (vertical), adversarial-agent integrity (horizontal), and a thin-slice reality check. Only a spec that passes all three goes to parallel build.
 3. **BF-3 Anti-infinite** — no unbounded twenty-questions or review. Close with gates and dry convergence.
@@ -56,6 +56,7 @@ A wrong plan discards spec + build ×N. Highest leverage.
 - **BF-5 opus:** decompose into partitions, then **one folder = one git worktree = one sonnet** in parallel (count and price per `agent-ops` AO-13). Each sonnet edits **only its worktree**; **shared files (types, config) and the final merge stay with opus** — this is the explicit worktree exception to `agent-ops` AO-14 "writes are serial". opus resolves merge conflicts from the conflict markers and re-spawns the sonnet if needed. At larger scope the partition itself becomes the deliverable: each unit must be independently checkable and its check written with it (`agent-ops` AO-23).
 - **Parallel build = truly independent partitions only** (`agent-ops` AO-14); producer to consumer is a pipeline.
 - **sonnet hard rule:** read the whole assignment before starting and report coverage (`agent-ops` AO-21).
+- **Acceptance tests first:** before delegating a partition, opus writes its tests from the spec's rule IDs (title carries the ID); the implementer makes them pass and may not weaken them. Measured 2026-12-10 (MyNAS memo): at large scope, planned items went missing while every implementer-written test passed (AI-8).
 - **thin slice first** (reality check): build one partition → user reaction → contract OK → *then* fan out the rest.
 - **integrate · merge · integration-test · precise-edit · logic = opus** (not delegated).
 
@@ -64,6 +65,7 @@ A wrong plan discards spec + build ×N. Highest leverage.
 - **blast-radius at entry:** additive (new folder) / internal (within a folder) / contract change (cross-folder, propagating).
 - **regression defense:** whole-read + verify extend to *existing* code; close-verify = new + regression.
 - **close = spec↔code resync** → structurally blocks spec drift (next cycle's debug index stays clean).
+  - **rule-trace gate:** every rule ID in the cycle's spec maps to an existing test or screen check, counted by a script (MyNAS: `npm run spec:trace`); one unmapped ID blocks the close (user directive 2026-12-10).
   - **git gate (auto-detect):** cycle close = commit + tag. The close gate checks via `git` that the spec `.md` and the touched code landed in the **same commit range** → if a folder changed code but not its spec, **block next-cycle G1** (force resync). A verifiable gate, not a declaration.
   - **rollback** = `git revert`/reset to the cycle tag (git reverts the textual persistent state).
 
