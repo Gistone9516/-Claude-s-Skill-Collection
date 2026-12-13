@@ -30,10 +30,13 @@ The other twenty-one have no reliable mechanical signature and stay in the text.
 - Detect with a syntax check run per edit (`node --check`, `npx tsc --noEmit`); the symptom is a parse error on a line that looks correct.
 - In Python, a concatenation split across lines needs a trailing `+` on every line once an expression is in the chain.
 
-**SH-3 Anchor-append duplication in edit scripts (measured 2026-07-29, twice).** `s.replace(anchor, add + anchor)` is correct only if `add` does not itself end with the anchor; otherwise it produces `export function reduce(export function reduce(`.
+**SH-3 Anchor-append duplication in edit scripts (measured 2026-07-29, twice).** `s.replace(anchor, add + anchor)` is correct only if `add` does not itself end with the anchor; otherwise it produces `export function reduce(export function reduce(`. An anchor that is only the head of a line (`foo(): T;` without its trailing `// comment`) plus `
+<new line>` in the replacement moves that line's comment onto the new line (2026-12-13, three times in one session, misattributed comments in gate.ts, turn.ts, hand/index.ts): anchor the whole line, or insert above it.
 
 - Inserting before an anchor, `add` ends at the boundary and never restates it.
+- Never patch an edit script with another script or heredoc (`s.replace` on the script's own source). A replace whose anchor does not match is a silent no-op, so the added pairs never run and the outer script still prints ok (2026-12-01: two app.ts wiring lines of one spec were lost this way and found only a spec later). Rewrite the whole edit script with the Write tool, and assert each pair matched.
 - Assert the result: `assert s.count(anchor) == 1`.
+- Repos with git autocrlf hold CRLF in the working copy after a commit, so a multi-line anchor stops matching. Every edit script reads with `newline=''`, normalises `\r\n` to `\n`, replaces, and writes back with the original ending. Never write that normalising line through sed or a heredoc: the `\r\n` escapes turn into real line breaks and the script becomes a SyntaxError (2026-12-10, three times in one session on MyNAS).
 - Syntax-check after each script edit, not after a batch. Not with `tsc -b` (SH-34).
 - Compute a slice index after every earlier replacement, never before (measured 2026-10-26: `i = s.index(heading)` taken before two length-changing `replace` calls cut three list items and a heading, and it was committed). Prefer anchor `replace` over `s[:i]`.
 
