@@ -83,6 +83,9 @@ def build_argv(codex: Path, a, out_file: Path) -> list:
         '--model', a.model,
         '-c', f'model_reasoning_effort={a.effort}',
         '-c', 'features.multi_agent=false',
+        # 이 PC 에서 elevated 샌드박스는 실행기 파이프 연결이 15초 넘게 걸려 모든 명령이 실패한다.
+        # unelevated 는 읽기는 되고 쓰기는 막힌다(2026-12-18 codex sandbox 로 실측). 전역 config.toml 은 그대로 둔다
+        '-c', 'windows.sandbox=unelevated',
         '--cd', str(Path(a.cd).resolve()),
         '--output-last-message', str(out_file),
         '-',
