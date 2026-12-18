@@ -9,7 +9,7 @@ Rules: BF-1..BF-7 (7), tagged on the load-bearing points only; the stage and cyc
 Execution mechanics and delegation policy are canonical in `agent-ops`; change discipline in `work-rules-diagnosis`. "opus" / "Operator Opus" is a role name for the session's model (CLAUDE.md G-03).
 
 ## Definition & principles
-**Operator Opus** owns planning, design, spec, integration, judgment and gates, and does the review and the fixes itself. **Sonnet agents** investigate (scout, read, gather) and implement mechanical partitions only (routes, shape conversion, test fill-in); they do not review (user directive 2026-11-27). UI, interaction and cross-module boundary code is implemented by opus, because sonnet's implementation there fell short of opus (user directive 2026-12-10). Four principles:
+**Operator Opus** owns planning, design, spec, integration, judgment and gates, and does the review and the fixes itself. **Sonnet agents** investigate (scout, read, gather) and implement mechanical partitions only (routes, shape conversion, test fill-in); they do not review code or make the accept/reject call (user directive 2026-11-27), but they do run the advisory lenses of ① and ② (deepflow), whose output opus judges (user clarification 2026-12-18). UI, interaction and cross-module boundary code is implemented by opus, because sonnet's implementation there fell short of opus (user directive 2026-12-10). Four principles:
 1. **BF-1 Correct beats predict** — do not interrogate to perfection. Show cheap concretes (a spec, a slice) fast and correct from the reaction.
 2. **BF-2 Three alignment checks** — user intent (vertical), adversarial-agent integrity (horizontal), and a thin-slice reality check. Only a spec that passes all three goes to parallel build.
 3. **BF-3 Anti-infinite** — no unbounded twenty-questions or review. Close with gates and dry convergence.
@@ -99,6 +99,7 @@ Asymmetric risk: a missed major ≫ an unneeded check → when unsure, lean to t
 ## Composition (component skills)
 - **Adversarial council** = `deepflow`, **called in component mode:** buildflow supplies the decision/criteria/constraints, so deepflow skips §0–§1 (enters at §2; G1/G2 replace them) and the return feeds the gate. Uses: ① plan-questioning, ② spec integrity review, B-mode adversarial loop.
 - **Delegation/model discipline** = `agent-ops` (model and effort per stage, **Report envelope**, whole-read, folder=git worktree, integration=opus). Adversarial/lens = **lens tier**.
+- **Cross-family review** = `fusionflow` (optional): one GPT review of the integrated plan, normally before G1, within its session budget. Without GPT, buildflow runs unchanged.
 - **Autonomy engine** = `Workflow` tool (idle model, opt-in, model per tier: `agent-ops` §3-§4). B-mode / multi-cycle cost lever: loop-until-dry (convergence) · pipeline (③ build · ④ verify) as deterministic scripts. Unattended via `CronCreate`.
 - Agent outputs follow the **agent-ops Report envelope**.
 

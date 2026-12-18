@@ -163,6 +163,16 @@
       "ruleIds": "BF-1..BF-7"
     },
     {
+      "name": "fusionflow",
+      "koWhen": "GPT 컨펌, Claude와 GPT 교차 기획 검토",
+      "required": true,
+      "kind": "local",
+      "lang": "en",
+      "tier": 3,
+      "role": "One GPT review per planning batch through the installed Codex CLI, on top of the Claude pipeline: opus prepares one packet, GPT advises once, opus adjudicates and closes. scripts/gpt_review.py is the only call path; it enforces the per-session budget (2, user decision 2026-12-18) in ~/.claude/fusionflow/ledger.jsonl, never retries, and reports done only with a fresh non-empty review file. buildflow stays the GPT-less path. Designed from a GPT-written proposal (reference/handoff-2026-12-18.md) with the user's decisions of 2026-12-18.",
+      "ruleIds": "FF-1..FF-6"
+    },
+    {
       "name": "new-hwpx-master",
       "frontmatterName": "new-hwpx-master",
       "required": true,
