@@ -164,13 +164,13 @@
     },
     {
       "name": "fusionflow",
-      "koWhen": "GPT 컨펌, Claude와 GPT 교차 기획 검토",
+      "koWhen": "GPT와 상의, GPT 기획, GPT 검토, Claude와 GPT 협업",
       "required": true,
       "kind": "local",
       "lang": "en",
       "tier": 3,
-      "role": "One GPT review per planning batch through the installed Codex CLI, on top of the Claude pipeline: opus prepares one packet, GPT advises once, opus adjudicates and closes. scripts/gpt_review.py is the only call path; it enforces the per-session budget (2, user decision 2026-12-18) in ~/.claude/fusionflow/ledger.jsonl, never retries, and reports done only with a fresh non-empty review file. buildflow stays the GPT-less path. Designed from a GPT-written proposal (reference/handoff-2026-12-18.md) with the user's decisions of 2026-12-18.",
-      "ruleIds": "FF-1..FF-6"
+      "role": "Claude works with GPT (gpt-6.3-astra via the installed Codex CLI) as an independent partner: GPT may originate plans, direct investigation and sub-agent briefs, lead a domain the user hands it, or review; Claude keeps operations and execution. Requests are a reference, not instructions (reference/consultation.md). scripts/gpt_review.py is the only call path: 10 calls per session (user decision 2026-12-21), extensions recorded with the user's words, LIMITED relaunch from an elevated parent, evidence access counted apart from process success. Relaxes AO-2, AO-24, VF-21/G-10 and deepflow lens rules only in GPT-engaged work. buildflow stays the GPT-less path. FF-1..FF-6 (v1) retired 2026-12-21.",
+      "ruleIds": "FF-7..FF-12"
     },
     {
       "name": "new-hwpx-master",

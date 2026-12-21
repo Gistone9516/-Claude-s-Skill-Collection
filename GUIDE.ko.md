@@ -144,7 +144,7 @@ SH-10(대소문자가 같은 변수를 덮어쓰는 것)은 이 표에 없습니
 | `readme-writing` | README 작성과 정리. 포트폴리오 저장소, 작업용 저장소, 하위 폴더 인덱스 | 9 |
 | `work-rules-docs` | hwpx, pptx, docx, xlsx 편집과 텍스트 추출 | 18 |
 | `work-rules-kit` | 재사용 킷, 프레임워크 공용 코드 | 4 |
-| `fusionflow` | GPT 컨펌, Claude와 GPT 교차 기획 검토 | 6 |
+| `fusionflow` | GPT와 상의, GPT 기획, GPT 검토, Claude와 GPT 협업 | ? |
 
 전부 실제 사고에서 나온 규칙이다. 예를 들어 `work-rules-shell` SH-4는 PowerShell로 한글 파일을 한 줄 치환하려다 README 전체를 날린 사고에서 나왔다.
 

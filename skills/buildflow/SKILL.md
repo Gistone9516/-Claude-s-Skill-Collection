@@ -99,7 +99,7 @@ Asymmetric risk: a missed major ≫ an unneeded check → when unsure, lean to t
 ## Composition (component skills)
 - **Adversarial council** = `deepflow`, **called in component mode:** buildflow supplies the decision/criteria/constraints, so deepflow skips §0–§1 (enters at §2; G1/G2 replace them) and the return feeds the gate. Uses: ① plan-questioning, ② spec integrity review, B-mode adversarial loop.
 - **Delegation/model discipline** = `agent-ops` (model and effort per stage, **Report envelope**, whole-read, folder=git worktree, integration=opus). Adversarial/lens = **lens tier**.
-- **Cross-family review** = `fusionflow` (optional): one GPT review of the integrated plan, normally before G1, within its session budget. Without GPT, buildflow runs unchanged.
+- **GPT** = `fusionflow` (optional): GPT may originate the plan, direct investigation, lead a domain or review, at any stage, within its session allowance. Without GPT, buildflow runs unchanged.
 - **Autonomy engine** = `Workflow` tool (idle model, opt-in, model per tier: `agent-ops` §3-§4). B-mode / multi-cycle cost lever: loop-until-dry (convergence) · pipeline (③ build · ④ verify) as deterministic scripts. Unattended via `CronCreate`.
 - Agent outputs follow the **agent-ops Report envelope**.
 

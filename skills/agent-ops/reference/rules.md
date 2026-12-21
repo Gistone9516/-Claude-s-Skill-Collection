@@ -22,7 +22,7 @@ Do not restate a tool fact here; tool contracts change faster than skills, and a
 
 ## 2. The division
 
-**AO-2 opus is the bottleneck and the highest-value judge, not the budget constraint.** sonnet takes heavy reading, exploration, first passes and surveys, so raw text never enters opus's context. **Non-delegable, opus only:** deployment planning, load-bearing synthesis, ask-back and approval, risky-write decisions, prose composition, and any judgement that requires seeing.
+**AO-2 opus is the bottleneck and the highest-value judge, not the budget constraint.** sonnet takes heavy reading, exploration, first passes and surveys, so raw text never enters opus's context. **Non-delegable, opus only:** deployment planning, load-bearing synthesis, ask-back and approval, risky-write decisions, prose composition, and any judgement that requires seeing. In work GPT is engaged in, GPT may own synthesis, design judgment, investigative direction and plans; execution stays with opus (`fusionflow` FF-9, user decision 2026-12-21).
 
 **AO-3 Match reasoning depth to stakes.** opus cost is dominated by its own output plus the cached context re-read every turn, so **output length, not agent count, is the bottleneck.** On a return, obey the report's ROUTE by reflex; deciding "should I read deeper?" by reasoning *is* the cost.
 
@@ -133,7 +133,7 @@ sonnet gathers, locates, executes and mechanically verifies; opus judges, compos
 
 **AO-22 opus owns integration and contracts.** Cross-chunk interfaces, integration and merges are never delegated. **Author the shared-interface SoT first** (shared types, field names, enums, error codes, serialization, wiring) before parallel per-chunk drafting; reconciling independent drafts afterwards took 7 rounds on a 6-contract spec.
 
-**AO-24 UI work carries a design pair, one agent per scope (user directive 2026-09-02).** When a UI is written or changed, attach two `frontend-design` agents before the edit, split by scope as the brief pair splits by lens (AI-4).
+**AO-24 UI work carries a design pair, one agent per scope (user directive 2026-09-02).** When a UI is written or changed, attach two `frontend-design` agents before the edit, split by scope as the brief pair splits by lens (AI-4). When the user has named GPT design lead, its review may replace part or all of the pair if it covers both scopes (`fusionflow`, 2026-12-21).
 
 | Scope | Its question | What it catches |
 |---|---|---|
