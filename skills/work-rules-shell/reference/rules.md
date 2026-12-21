@@ -42,7 +42,7 @@ The other twenty-one have no reliable mechanical signature and stay in the text.
 
 ## 1. Data loss
 
-**SH-4 Never round-trip a file through `Get-Content -Raw | Set-Content` (measured 2026-07-22).** `Get-Content` reads BOM-less UTF-8 as cp949 and the write double-encodes it; a one-line substitution destroyed an entire README. Use the Edit tool, or Python with explicit `encoding='utf-8'`. Recover a tracked file with `git checkout -- <path>` and redo with Edit.
+**SH-4 Never round-trip a file through `Get-Content -Raw | Set-Content` (measured 2026-07-22).** `Get-Content` reads BOM-less UTF-8 as cp949 and the write double-encodes it; a one-line substitution destroyed an entire README. Use the Edit tool, or Python with explicit `encoding='utf-8'`. On Windows, Python's text mode also rewrites every `\n` as `\r\n` on write, so an LF file read and written back comes out CRLF and string-match tests break. Open with `newline=''` on both read and write (measured 2026-12-20, MyNAS: one edit script turned 40 LF files CRLF and failed a source-text test). Recover a tracked file with `git checkout -- <path>` and redo with Edit.
 
 **SH-5 `Remove-Item -Recurse` cannot delete paths of 260+ characters and fails silently under `-ErrorAction SilentlyContinue` (measured 2026-07-27).** It left 731 MB behind with no error. Mirror an empty directory over it with robocopy, then remove it:
 

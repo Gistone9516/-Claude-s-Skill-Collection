@@ -394,7 +394,7 @@
       "path": "scripts/featuremap-link.py",
       "ko": "기록하는 훅. 파일을 고친 세션을 가장 가까운 features.json의 해당 기능에 잇는다",
       "required": false,
-      "role": "PostToolUse (Write|Edit|MultiEdit|NotebookEdit, async) for the project feature map (MyNAS docs/기능맵): finds the nearest ancestor features.json, maps the edited file to the most specific feature by its files/docs entries (more than 3 equal ties fall back to their common parent), and upserts {id, first, last, edits} into that feature's sessions under a lock file. Past sessions are not backfilled (user choice 2026-12-09). Silent and exit 0 on any failure so it never blocks an edit. Added 2026-12-09; tested on a copy of MyNAS features.json (specific folder, shared spec doc, unmapped file, features.json itself)."
+      "role": "PostToolUse (Write|Edit|MultiEdit|NotebookEdit, async) for the project feature map (MyNAS docs/기능맵): finds the nearest ancestor features.json, maps the edited file to the most specific feature by its files/docs entries (more than 3 equal ties fall back to their common parent), and upserts {id, first, last, edits} into that feature's sessions under a lock file. Past sessions are not backfilled (user choice 2026-12-09). Silent and exit 0 on any failure so it never blocks an edit. Added 2026-12-09; tested on a copy of MyNAS features.json (specific folder, shared spec doc, unmapped file, features.json itself). Unregistered from settings.json and settings.hooks.example.json after the feature map moved to the MyNAS memo DB (2026-12-11, no features.json writes); the script stays for history and is not run."
     },
     {
       "path": "scripts/validate_doc.py",
